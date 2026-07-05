@@ -5,30 +5,30 @@
 -CFL                             0.6
 
 # Polytropic index
--gamma                           1.6666666666666666666667
+-gamma                           1.5
 
 # Cells in r, theta, phi directions
--domainSizex                     45
--domainSizey                     45
--domainSizez                     90
+-domainSizex                     ${DOMAIN_SIZEX}
+-domainSizey                     ${DOMAIN_SIZEY}
+-domainSizez                     ${DOMAIN_SIZEZ}
 
 # Maximum steps
--maxStep                         5000
+-maxStep                         ${MAX_STEP}$
 
 # If restart is needed, set restartStep to the step number. Checkpoint file needed
--restartStep                     0
+-restartStep                     ${RESTART_STEP}$
 
 # Output interval of hdf5 files
--outputInterval                  50
+-outputInterval                  ${OUTPUT_INTERVAL}$
 
 # Checkpoint interval
--CheckpointInterval              100
+-CheckpointInterval              ${CHECKPOINT_INTERVAL}$
 
 # Maximum number of checkpoint files to keep
 -MaxCheckpointFiles              3
 
 # Box size used in domain decomposition
--BoxSize                         15
+-BoxSize                         ${BOXSIZE}
 
 # Is inner BC set using hdf5 file?
 -sph_inner_BC_hdf5               1
@@ -64,7 +64,8 @@
 -C_rad                           1.0
 
 # BC start time
--BC_start_time                   2022.0000
+-BC_start_time                   2024.206170309654
+<!-- -BC_start_time                   2022.000 -->
 
 # BC cadence in days
 -BC_cadence                      6.0
@@ -76,14 +77,16 @@
 -probe_cadence                   3600  # Seconds
 
 # BC hdf5 file
--BC_file                         ../scripts/SWQU_Tutorial_SWiG.h5
+-BC_file                         ${BC_FILE}
+
+
 
 # Prefixes for output and Checkpoint files
 -Data_file_Prefix                Data_
 -Checkpoint_file_Prefix          Checkpoint_
 
 # Probe trajectory file
--Probe_trajectory_file           trajEarth.dat
+-Probe_trajectory_file           /home/sbhattarai9/work/MHDmodel/HelioCubed/exec/trajEarth.dat
 
 # Probe output file
 -Probe_data_file                 probed_data.dat 
@@ -92,7 +95,7 @@
 -CME_get_checkpoint_before       3600
 
 # CME properties
--CME_Enter_Time                  2022.015
+-CME_Enter_Time                  2050.015
 -CME_r1                          46.67
 -CME_r0                          23.33
 -CME_halfangle                   48.00
