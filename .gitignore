@@ -14,6 +14,9 @@
 .DS_Store
 *.err
 *.out
-*.sh
+# *.sh
 *.mpg
 pout.*
+venv/
+.venv/
+__pycache__/
